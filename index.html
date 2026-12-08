@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulasi Visual Merge Sort (Divide &amp; Conquer) — Analogi 8 Siswa</title>
+  <title>Belajar Merge Sort — Membagi dan Menggabungkan (Kelas X)</title>
   <style>
     :root {
       --teal-dark: #043539;
@@ -93,6 +93,54 @@
     .title-area p {
       font-size: 0.88rem;
       color: #CBD5E1;
+    }
+
+    .lesson-intro {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--teal-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lesson-intro h2 {
+      color: var(--teal-dark);
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .lesson-intro > p {
+      color: var(--text-muted);
+    }
+
+    .lesson-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      list-style: none;
+      margin: 0.9rem 0 0.7rem;
+    }
+
+    .lesson-steps li {
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .lesson-steps strong {
+      display: block;
+      color: var(--teal-dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .lesson-note,
+    .tree-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
     /* Quiz Mode Toggle Pill in Header */
@@ -344,6 +392,25 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 0.2rem;
+    }
+
+    .code-concept-details {
+      max-width: 380px;
+    }
+
+    .code-concept-details summary {
+      cursor: pointer;
+      color: var(--teal-dark);
+      font-size: 0.88rem;
+      font-weight: 800;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+    }
+
+    .code-concept-details .code-concept-box {
+      margin-top: 0.5rem;
     }
 
     .code-pill {
@@ -665,6 +732,11 @@
       gap: 0.85rem;
     }
 
+    .tree-hint {
+      display: none;
+      margin: 0 0 0.6rem;
+    }
+
     .floor-level {
       border: 1.5px solid #E2E8F0;
       border-radius: 14px;
@@ -873,6 +945,14 @@
       margin-top: 1.5rem;
     }
 
+    @media (max-width: 900px) {
+      .title-area {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+    }
+
     @media (max-width: 680px) {
       .header-inner {
         flex-direction: column;
@@ -882,8 +962,63 @@
         flex-direction: column;
         align-items: stretch;
       }
-      .btn-group, .status-controls {
+      .btn-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+      .btn-group .btn {
+        justify-content: center;
+        text-align: center;
+        padding: 0.65rem 0.5rem;
+      }
+      .status-controls {
+        width: 100%;
         justify-content: space-between;
+      }
+      .lesson-steps {
+        grid-template-columns: 1fr;
+      }
+      .tree-hint {
+        display: block;
+      }
+    }
+
+    @media (max-width: 440px) {
+      main {
+        margin: 1rem auto;
+        padding: 0 0.75rem;
+      }
+      .lesson-intro,
+      .narrator-card,
+      .merge-arena-card,
+      .tree-card {
+        padding: 1rem;
+      }
+      .title-area h1 {
+        font-size: 1.2rem;
+      }
+      .quiz-toggle-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .quiz-toggle-btn {
+        font-size: 0.82rem;
+        padding: 0.45rem 0.65rem;
+      }
+      .status-controls {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      .speed-box,
+      .step-badge {
+        justify-content: center;
+      }
+      .narrator-main {
+        min-width: 0;
+      }
+      .quiz-choice-btn {
+        min-width: 100%;
       }
     }
   </style>
@@ -896,16 +1031,16 @@
   <header>
     <div class="header-inner">
       <div class="title-area">
-        <span class="badge-kelas">SMK Kelas X • PPLG &amp; TJKT</span>
+        <span class="badge-kelas">Koding &amp; Kecerdasan Artifisial • Kelas X</span>
         <div>
-          <h1>Simulasi Visual Merge Sort (Divide &amp; Conquer) — Analogi 8 Siswa</h1>
-          <p>Visualisasi Bertingkat: Pembelahan Barisan (Divide) &amp; Penggabungan Terurut (Conquer / Merge)</p>
+          <h1>Merge Sort: Bagi lalu Gabungkan</h1>
+          <p>Belajar mengurutkan tinggi badan dari pendek ke tinggi</p>
         </div>
       </div>
 
       <div class="quiz-toggle-wrap">
-        <button id="btn-toggle-quiz" class="quiz-toggle-btn" title="Aktifkan mode tanya-jawab interaktif di kelas">
-          🎯 Mode Kuis Interaktif: OFF
+        <button id="btn-toggle-quiz" class="quiz-toggle-btn" title="Aktifkan kuis kelas untuk menebak siswa yang masuk ke barisan baru lebih dahulu">
+          🎯 Kuis Kelas: OFF
         </button>
         <span class="quiz-score-pill" id="quiz-score-display" style="display:none;">
           Skor Kelas: <strong id="quiz-score-val">0</strong>
@@ -915,16 +1050,27 @@
   </header>
 
   <main>
+    <section class="lesson-intro" aria-labelledby="lesson-title">
+      <h2 id="lesson-title">Misi: urutkan 8 nilai dari pendek ke tinggi</h2>
+      <p>Nilai yang diurutkan adalah tinggi badan siswa (cm). Merge Sort bekerja dengan membagi barisan, lalu menggabungkannya kembali.</p>
+      <ol class="lesson-steps">
+        <li><strong>1. Bagi</strong>Pecah barisan besar menjadi kelompok yang lebih kecil.</li>
+        <li><strong>2. Berhenti saat satu-satu</strong>Satu siswa saja sudah dianggap terurut.</li>
+        <li><strong>3. Gabungkan</strong>Bandingkan siswa terdepan tiap kelompok; pindahkan yang lebih pendek ke barisan baru.</li>
+      </ol>
+      <p class="lesson-note">Gunakan “Lanjutkan Satu Langkah” untuk mengikuti proses, atau “Putar Otomatis” untuk melihatnya berjalan. Kuis kelas muncul saat penggabungan jika diaktifkan.</p>
+    </section>
+
     <!-- =========================================================
          CONTROL BAR
          ========================================================= -->
     <div class="control-bar">
       <div class="btn-group">
-        <button class="btn btn-outline" id="btn-shuffle">🎲 Acak Barisan Baru</button>
+        <button class="btn btn-outline" id="btn-shuffle">🎲 Acak &amp; Mulai Lagi</button>
         <button class="btn btn-outline" id="btn-prev" disabled>⏮️ Langkah Sebelumnya</button>
-        <button class="btn btn-teal" id="btn-next">⏭️ Langkah Berikutnya</button>
+        <button class="btn btn-teal" id="btn-next">⏭️ Lanjutkan Satu Langkah</button>
         <button class="btn btn-amber" id="btn-play">▶️ Putar Otomatis</button>
-        <a class="btn btn-outline" href="bubble.html">🫧 Bubble Short</a>
+        <a class="btn btn-outline" href="bubble.html">🫧 Halaman Bubble Sort</a>
       </div>
 
       <div class="status-controls">
@@ -954,10 +1100,13 @@
         </div>
       </div>
 
-      <div class="code-concept-box" id="code-concept-box">
-        <strong>💡 Koneksi Konsep Pemrograman:</strong>
-        <span id="code-concept-text">Array awal <span class="code-pill">arr[0..7]</span> berisi 8 data tinggi badan siswa (cm).</span>
-      </div>
+      <details class="code-concept-details">
+        <summary>💡 Lihat hubungan dengan kode</summary>
+        <div class="code-concept-box" id="code-concept-box">
+          <strong>Konsep Pemrograman</strong>
+          <span id="code-concept-text">Array awal <span class="code-pill">arr[0..7]</span> berisi 8 data tinggi badan siswa (cm).</span>
+        </div>
+      </details>
     </div>
 
     <!-- =========================================================
@@ -966,9 +1115,9 @@
     <div class="quiz-challenge-box" id="quiz-challenge-box">
       <div class="quiz-challenge-header">
         <div class="quiz-challenge-title">
-          🙋‍♂️ Tantangan Kelas: Siapa yang masuk ke Barisan Penampung Baru duluan?
+          🙋‍♂️ Tantangan Kelas: Siapa yang masuk ke barisan baru lebih dulu?
         </div>
-        <span style="font-size:0.84rem; color:#CBD5E1;">Bandingkan nilai siswa paling depan di kiri (<code style="color:#93C5FD;">i</code>) vs kanan (<code style="color:#FDE68A;">j</code>)</span>
+        <span style="font-size:0.84rem; color:#CBD5E1;">Pilih siswa dengan tinggi badan lebih pendek dari dua kelompok.</span>
       </div>
       <div class="quiz-buttons-row">
         <button class="quiz-choice-btn left-opt" id="quiz-btn-left">👈 Siswa Kiri</button>
@@ -985,7 +1134,7 @@
       <section class="merge-arena-card" id="merge-arena-card">
         <div class="arena-header">
           <div class="arena-title" id="arena-title">
-            ⚔️ Arena Penggabungan (Merge Arena)
+            ⚖️ Area Penggabungan
           </div>
           <span class="arena-subtitle" id="arena-subtitle">
             Bandingkan siswa paling depan (kiri) dari masing-masing kelompok!
@@ -1000,7 +1149,7 @@
 
           <!-- Gelembung Perbandingan di Tengah -->
           <div class="vs-bubble">
-            <div class="vs-title">Perbandingan Wasit</div>
+            <div class="vs-title">Bandingkan tinggi</div>
             <div class="vs-detail" id="arena-vs-detail">Membandingkan terdepan...</div>
           </div>
 
@@ -1010,10 +1159,10 @@
           </div>
         </div>
 
-        <!-- Barisan Penampung Baru (Auxiliary Array) -->
+        <!-- Barisan penampung hasil penggabungan -->
         <div class="aux-buffer-box">
           <div class="aux-buffer-title" id="aux-buffer-title">
-            📥 Barisan Penampung Baru (Auxiliary Array — Ruang Ekstra Hasil Merge)
+            📥 Barisan baru — hasil penggabungan
           </div>
           <div class="aux-slots-row" id="aux-slots-row"></div>
         </div>
@@ -1022,14 +1171,15 @@
       <!-- POHON HIERARKI 4 LEVEL (LANTAI KELAS) -->
       <section class="tree-card">
         <div class="tree-header">
-          <h2>🏫 Peta Lantai Kelas: Hierarki Divide &amp; Conquer (Level 0 – Level 3)</h2>
+          <h2>🏫 Peta pembagian dan penggabungan kelompok</h2>
           <div class="legend-row">
-            <div class="legend-item"><span class="dot" style="background:#2563EB;"></span> Kelompok Kiri / Pembelahan</div>
+            <div class="legend-item"><span class="dot" style="background:#2563EB;"></span> Kelompok kiri</div>
             <div class="legend-item"><span class="dot" style="background:#D97706;"></span> Kelompok Kanan</div>
-            <div class="legend-item"><span class="dot" style="background:#059669;"></span> Sudah Terurut (Sorted)</div>
+            <div class="legend-item"><span class="dot" style="background:#059669;"></span> Sudah terurut</div>
           </div>
         </div>
 
+        <p class="tree-hint">Geser ke samping untuk melihat seluruh peta kelompok.</p>
         <div class="tree-levels-wrapper" id="tree-levels-wrapper">
           <!-- Level 0..3 dirender dinamis oleh JavaScript -->
         </div>
@@ -1038,7 +1188,7 @@
   </main>
 
   <footer>
-    Media Pembelajaran Interaktif Koding &amp; Kecerdasan Artifisial SMK Kelas X — Algoritma Merge Sort (Divide &amp; Conquer)
+    Media Pembelajaran Interaktif Koding &amp; Kecerdasan Artifisial Kelas X semua jurusan — Algoritma Merge Sort
     <br>Materi Algoritma Pemrograman Kelas X semua jurusan — SMK Wikrama Bogor, Tahun Ajaran 2026/2027
     <br>Digenerate oleh Ahmad Istakim, S.Kom.
   </footer>
@@ -1151,9 +1301,9 @@
       // STEP 0: Barisan Awal
       steps.push({
         phaseType: 'DIVIDE',
-        phaseLabel: 'AWAL • BARISAN UTUH (LEVEL 0)',
+        phaseLabel:         'MULAI • SATU BARISAN (8 SISWA)',
         narratorIcon: '🧍',
-        narratorHTML: '8 siswa berdiri dalam satu barisan acak berdasarkan tinggi badan (cm). Mari kita mulai fase <strong>DIVIDE (Membelah Barisan)</strong> dari atas ke bawah!',
+        narratorHTML: 'Delapan siswa berbaris acak berdasarkan tinggi badan. Kita akan <strong>membagi barisan menjadi kelompok kecil</strong>, lalu menggabungkannya kembali dari yang terpendek ke tertinggi.',
         codeConcept: 'Array awal <span class="code-pill">arr[0..7]</span> dengan panjang <span class="code-pill">n = 8</span>.',
         activeLevel: 0,
         levels: cloneLevels(levels),
@@ -1168,9 +1318,9 @@
       ];
       steps.push({
         phaseType: 'DIVIDE',
-        phaseLabel: 'FASE DIVIDE (1/3) • BELAH JADI 2 KELOMPOK',
+        phaseLabel: 'BAGI 1/3 • BELAH MENJADI 2 KELOMPOK',
         narratorIcon: '✂️',
-        narratorHTML: 'Barisan 8 siswa dibelah tepat di tengah (<span class="code-pill">mid = 4</span>) menjadi <strong>Kelompok Kiri (4 siswa)</strong> dan <strong>Kelompok Kanan (4 siswa)</strong>.',
+        narratorHTML: 'Barisan 8 siswa dibelah tepat di tengah menjadi <strong>Kelompok Kiri (4 siswa)</strong> dan <strong>Kelompok Kanan (4 siswa)</strong>.',
         codeConcept: 'Hitung titik tengah <span class="code-pill">mid = (left + right) / 2</span> lalu bagi dua.',
         activeLevel: 1,
         levels: cloneLevels(levels),
@@ -1188,7 +1338,7 @@
       ];
       steps.push({
         phaseType: 'DIVIDE',
-        phaseLabel: 'FASE DIVIDE (2/3) • BELAH JADI 4 PASANG',
+        phaseLabel: 'BAGI 2/3 • BELAH LAGI MENJADI 4 PASANGAN',
         narratorIcon: '✂️',
         narratorHTML: 'Setiap kelompok berisi 4 siswa dibelah dua lagi sehingga terbentuk <strong>4 pasangan kecil (masing-masing 2 siswa)</strong>.',
         codeConcept: 'Pemanggilan rekursif <span class="code-pill">mergeSort(left, mid)</span> dan <span class="code-pill">mergeSort(mid+1, right)</span>.',
@@ -1207,9 +1357,9 @@
       }));
       steps.push({
         phaseType: 'DIVIDE',
-        phaseLabel: 'FASE DIVIDE (3/3) • BASE CASE (1 ELEMEN = SUDAH URUT)',
+        phaseLabel: 'BAGI 3/3 • SATU SISWA PER KELOMPOK',
         narratorIcon: '✅',
-        narratorHTML: 'Setiap pasangan memisah diri sehingga <strong>8 siswa berdiri sendiri-sendiri</strong>. Dalam algoritma, 1 elemen tunggal otomatis dianggap <strong>Sudah Terurut (Base Case)</strong>!',
+        narratorHTML: 'Setiap pasangan dipisah hingga <strong>8 siswa berdiri sendiri-sendiri</strong>. Satu siswa saja sudah dianggap terurut.',
         codeConcept: 'Kondisi berhenti rekursi: <span class="code-pill">if (left &gt;= right) return;</span>',
         activeLevel: 3,
         levels: cloneLevels(levels),
@@ -1249,7 +1399,7 @@
             // Langkah A: Perbandingan Terdepan Kiri (i) vs Terdepan Kanan (j)
             steps.push({
               phaseType: 'MERGE',
-              phaseLabel: `${stageTitle} • BANDINGKAN TERDEPAN (i vs j)`,
+              phaseLabel: `${stageTitle} • BANDINGKAN DUA SISWA TERDEPAN`,
               narratorIcon: '⚖️',
               narratorHTML: `Wasit membandingkan siswa paling depan Kelompok Kiri <strong>${leftSt.name} (${leftSt.height} cm)</strong> dengan paling depan Kelompok Kanan <strong>${rightSt.name} (${rightSt.height} cm)</strong>. Mengapa hanya yang terdepan? Karena kedua kelompok sudah terurut!`,
               codeConcept: `Bandingkan <span class="code-pill">L[i] (${leftSt.height})</span> vs <span class="code-pill">R[j] (${rightSt.height})</span>.`,
@@ -1427,16 +1577,16 @@
       }
 
       // Jalankan 3 tingkat penggabungan dari bawah ke atas (Level 3 -> 2 -> 1 -> 0)
-      recordMergeLevel(3, 2, 'FASE MERGE (1/3) • GABUNG JADI PASANGAN');
-      recordMergeLevel(2, 1, 'FASE MERGE (2/3) • GABUNG JADI KELOMPOK 4');
-      recordMergeLevel(1, 0, 'FASE MERGE FINAL (3/3) • GABUNG JADI 8 SISWA');
+      recordMergeLevel(3, 2, 'GABUNG 1/3 • PASANGKAN KELOMPOK KECIL');
+      recordMergeLevel(2, 1, 'GABUNG 2/3 • GABUNG KELOMPOK BERISI 2');
+      recordMergeLevel(1, 0, 'GABUNG 3/3 • SATUKAN SELURUH KELOMPOK');
 
       // LANGKAH FINAL
       steps.push({
         phaseType: 'DONE',
-        phaseLabel: 'SELESAI • SELURUH BARISAN TERURUT (ASCENDING)',
+        phaseLabel: 'SELESAI • DARI TERPENDEK KE TERTINGGI',
         narratorIcon: '🎉',
-        narratorHTML: 'Luar biasa! Seluruh 8 siswa kini berbaris rapi di <strong>Level 0</strong> dari yang paling pendek hingga paling tinggi secara <strong>Ascending</strong> menggunakan strategi <strong>Divide &amp; Conquer</strong>!',
+        narratorHTML: 'Luar biasa! Seluruh 8 siswa kini tersusun dari yang <strong>terpendek hingga tertinggi</strong>. Kita membagi kelompok kecil, lalu menggabungkannya kembali dengan urutan yang benar.',
         codeConcept: 'Kompleksitas waktu Merge Sort selalu konsisten <span class="code-pill">O(n log n)</span>.',
         activeLevel: 0,
         levels: cloneLevels(levels),
@@ -1451,10 +1601,10 @@
     // 4. RENDER UI & SINKRONISASI LANGKAH
     // =========================================================================
     const LEVEL_INFO = [
-      { title: "Level 0 • Barisan Utuh (8 Siswa)", desc: "Posisi awal acak & hasil akhir terurut" },
-      { title: "Level 1 • Belah 2 (4 & 4 Siswa)", desc: "Pembelahan pertama: Kelompok Kiri & Kanan" },
-      { title: "Level 2 • Belah 4 (4 Pasang)", desc: "Pembelahan kedua: 4 pasangan masing-masing 2 siswa" },
-      { title: "Level 3 • Base Case (8 Individu)", desc: "1 elemen tunggal otomatis dianggap sudah terurut" }
+      { title: "Barisan utuh (8 siswa)", desc: "Urutan awal dan hasil akhir" },
+      { title: "Dibagi 2 kelompok (4 siswa)", desc: "Kelompok kiri dan kelompok kanan" },
+      { title: "Dibagi 4 kelompok (2 siswa)", desc: "Empat pasangan kecil" },
+      { title: "Dibagi 8 kelompok (1 siswa)", desc: "Satu siswa saja sudah terurut" }
     ];
 
     function renderStep() {
@@ -1566,7 +1716,7 @@
         metaDiv.className = 'floor-level-meta';
         metaDiv.innerHTML = `
           <div class="level-title">
-            <span class="level-badge">Lantai ${lvlIdx}</span>
+            <span class="level-badge">Tahap ${lvlIdx + 1}</span>
             <span>${LEVEL_INFO[lvlIdx].title}</span>
           </div>
           <span class="level-desc">${LEVEL_INFO[lvlIdx].desc}</span>
@@ -1579,7 +1729,7 @@
         if (levelGroups.length === 0) {
           const placeholder = document.createElement('div');
           placeholder.style.cssText = 'color:#94A3B8; font-size:0.82rem; font-style:italic; padding:0.75rem 0;';
-          placeholder.textContent = 'Belum terisi — menunggu proses pembelahan dari level di atasnya...';
+          placeholder.textContent = 'Menunggu pembagian dari tahap sebelumnya.';
           groupsContainer.appendChild(placeholder);
         } else {
           levelGroups.forEach(grp => {
@@ -1592,7 +1742,7 @@
             if (grp.sorted) {
               const chip = document.createElement('span');
               chip.className = 'group-status-chip';
-              chip.textContent = grp.items.length === 1 ? '1 Elemen = Urut' : 'Terurut ✓';
+              chip.textContent = grp.items.length === 1 ? '1 Siswa = Sudah Urut' : 'Terurut ✓';
               grpBox.appendChild(chip);
             }
 
@@ -1722,11 +1872,11 @@
       const scorePill = document.getElementById('quiz-score-display');
       if (quizMode) {
         btn.classList.add('active');
-        btn.textContent = '🎯 Mode Kuis Interaktif: ON';
+        btn.textContent = '🎯 Kuis Kelas: ON';
         scorePill.style.display = 'inline-block';
       } else {
         btn.classList.remove('active');
-        btn.textContent = '🎯 Mode Kuis Interaktif: OFF';
+        btn.textContent = '🎯 Kuis Kelas: OFF';
         scorePill.style.display = 'none';
         document.getElementById('btn-next').disabled = currentStep === timeline.length - 1;
       }
@@ -1755,7 +1905,7 @@
       } else {
         feedback.style.backgroundColor = '#FEE2E2';
         feedback.style.color = '#991B1B';
-        feedback.textContent = `❌ Kurang tepat! Ingat aturan Ascending: bandingkan ${q.leftStudent.height} cm vs ${q.rightStudent.height} cm, pilih yang lebih pendek (nilai lebih kecil).`;
+        feedback.textContent = `❌ Belum tepat. Bandingkan ${q.leftStudent.height} cm dan ${q.rightStudent.height} cm; pilih yang lebih pendek.`;
       }
     }
 
