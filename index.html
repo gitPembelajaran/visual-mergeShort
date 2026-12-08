@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Visual Merge Sort (Divide &amp; Conquer) — Analogi 8 Siswa</title>
+  <style>
+    :root {
+      --teal-dark: #043539;
+      --teal-primary: #06525C;
+      --teal-mid: #0E7490;
+      --teal-soft: #ECFDF5;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --amber-dark: #B45309;
+      --amber-primary: #D97706;
+      --amber-gold: #FBBF24;
+      --amber-soft: #FEF3C7;
+      --blue-left: #2563EB;
+      --blue-soft: #EFF6FF;
+      --bg-main: #F1F5F9;
+      --card-bg: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-color: #CBD5E1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 16px rgba(4, 53, 57, 0.1);
+      --shadow-lg: 0 12px 28px rgba(4, 53, 57, 0.15);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       TOP HEADER
+       ========================================================= */
+    header {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-primary) 100%);
+      color: #FFFFFF;
+      padding: 1.15rem 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .title-area {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .badge-kelas {
+      background-color: var(--amber-gold);
+      color: var(--teal-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .title-area h1 {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .title-area p {
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+
+    /* Quiz Mode Toggle Pill in Header */
+    .quiz-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: rgba(255, 255, 255, 0.12);
+      padding: 0.45rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .quiz-toggle-btn {
+      background-color: #FFFFFF;
+      color: var(--teal-dark);
+      border: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .quiz-toggle-btn.active {
+      background-color: var(--amber-gold);
+      color: var(--teal-dark);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35);
+    }
+
+    .quiz-score-pill {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    /* =========================================================
+       MAIN LAYOUT & CONTROLS
+       ========================================================= */
+    main {
+      max-width: 1340px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .control-bar {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.62rem 1.05rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn:not(:disabled):active {
+      transform: scale(0.97);
+    }
+
+    .btn-teal {
+      background-color: var(--teal-primary);
+      color: #FFFFFF;
+    }
+    .btn-teal:not(:disabled):hover {
+      background-color: var(--teal-dark);
+    }
+
+    .btn-amber {
+      background-color: var(--amber-primary);
+      color: #FFFFFF;
+    }
+    .btn-amber:not(:disabled):hover {
+      background-color: var(--amber-dark);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border: 1.5px solid #CBD5E1;
+    }
+    .btn-outline:not(:disabled):hover {
+      background-color: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .status-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .speed-box select {
+      border: none;
+      background: transparent;
+      font-weight: 800;
+      color: var(--teal-primary);
+      font-size: 0.88rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .step-badge {
+      background-color: var(--teal-dark);
+      color: var(--amber-gold);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    /* =========================================================
+       LIVE NARRATOR & TEACHER GUIDE BANNER
+       ========================================================= */
+    .narrator-card {
+      background: linear-gradient(to right, #EFF6FF, #DBEAFE);
+      border: 1px solid #BFDBFE;
+      border-left: 7px solid var(--blue-left);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .narrator-card.phase-merge {
+      background: linear-gradient(to right, #FFFBEB, #FEF3C7);
+      border-color: #FDE68A;
+      border-left-color: var(--amber-primary);
+    }
+
+    .narrator-card.phase-done {
+      background: linear-gradient(to right, #ECFDF5, #D1FAE5);
+      border-color: #A7F3D0;
+      border-left-color: var(--emerald);
+    }
+
+    .narrator-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .narrator-icon {
+      font-size: 1.85rem;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .narrator-phase-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--blue-left);
+      color: #FFFFFF;
+      margin-bottom: 0.3rem;
+    }
+
+    .narrator-card.phase-merge .narrator-phase-tag {
+      background-color: var(--amber-dark);
+    }
+
+    .narrator-card.phase-done .narrator-phase-tag {
+      background-color: var(--emerald-dark);
+    }
+
+    .narrator-text {
+      font-size: clamp(1rem, 1.45vw, 1.16rem);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .code-concept-box {
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.95rem;
+      font-size: 0.85rem;
+      max-width: 380px;
+    }
+
+    .code-concept-box strong {
+      display: block;
+      color: var(--teal-dark);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.2rem;
+    }
+
+    .code-pill {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background-color: #E2E8F0;
+      color: #0F172A;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       INTERACTIVE CLASSROOM QUIZ CHALLENGE BOX
+       ========================================================= */
+    .quiz-challenge-box {
+      display: none;
+      background: linear-gradient(135deg, var(--teal-dark) 0%, #0A4D56 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--amber-gold);
+      animation: popIn 0.25s ease;
+    }
+
+    .quiz-challenge-box.visible {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .quiz-challenge-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .quiz-challenge-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--amber-gold);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quiz-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .quiz-choice-btn {
+      flex: 1;
+      min-width: 220px;
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border: 3px solid transparent;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      transition: all 0.18s ease;
+    }
+
+    .quiz-choice-btn.left-opt:hover {
+      border-color: #60A5FA;
+      background-color: #EFF6FF;
+    }
+
+    .quiz-choice-btn.right-opt:hover {
+      border-color: var(--amber-gold);
+      background-color: #FFFBEB;
+    }
+
+    .quiz-feedback-msg {
+      margin-top: 0.75rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      display: none;
+    }
+
+    /* =========================================================
+       CORE VISUAL STAGE: ARENA PENGGABUNGAN + POHON 4 LEVEL
+       ========================================================= */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    /* Merge Arena (Muncul menonjol saat Fase Conquer / Merge) */
+    .merge-arena-card {
+      background-color: var(--card-bg);
+      border: 2.5px solid var(--amber-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .merge-arena-card.active {
+      display: block;
+      animation: popIn 0.25s ease;
+    }
+
+    .arena-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .arena-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .arena-subtitle {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--amber-dark);
+      background-color: var(--amber-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: 99px;
+    }
+
+    .arena-battlefield {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .arena-subarray {
+      background-color: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 1.35rem 0.95rem 0.75rem;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.55rem;
+      min-height: 165px;
+    }
+
+    .arena-subarray.left-side {
+      border-color: var(--blue-left);
+      background-color: var(--blue-soft);
+    }
+
+    .arena-subarray.right-side {
+      border-color: var(--amber-primary);
+      background-color: var(--amber-soft);
+    }
+
+    .subarray-label {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 99px;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .left-side .subarray-label { background-color: var(--blue-left); }
+    .right-side .subarray-label { background-color: var(--amber-dark); }
+
+    .vs-bubble {
+      background-color: var(--teal-dark);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 0.75rem 1.1rem;
+      text-align: center;
+      min-width: 210px;
+      max-width: 280px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--amber-gold);
+    }
+
+    .vs-bubble .vs-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--amber-gold);
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .vs-bubble .vs-detail {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* Barisan Penampung Baru (Auxiliary Array) */
+    .aux-buffer-box {
+      background-color: var(--teal-soft);
+      border: 2.5px dashed var(--emerald);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .aux-buffer-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .aux-slots-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 0.6rem;
+      min-height: 138px;
+    }
+
+    .aux-empty-slot {
+      width: 72px;
+      height: 126px;
+      border: 2px dashed #6EE7B7;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       MULTI-LEVEL TREE / CLASSROOM FLOOR LINES (LEVEL 0 - 3)
+       ========================================================= */
+    .tree-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+    }
+
+    .tree-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .tree-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .tree-levels-wrapper {
+      min-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .floor-level {
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      background-color: #F8FAFC;
+      transition: all 0.25s ease;
+    }
+
+    .floor-level.active-level {
+      border-color: var(--teal-primary);
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(6, 82, 92, 0.1);
+    }
+
+    .floor-level-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+
+    .level-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .level-badge {
+      background-color: var(--teal-primary);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+    }
+
+    .level-desc {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .level-groups-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 1.35rem;
+    }
+
+    .tree-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.35rem;
+      padding: 0.55rem 0.55rem 0.45rem;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .tree-group.split-highlight {
+      border-color: var(--blue-left);
+      background-color: var(--blue-soft);
+      transform: translateY(-2px);
+    }
+
+    .tree-group.base-sorted {
+      border-color: var(--emerald);
+      background-color: var(--teal-soft);
+    }
+
+    .tree-group.merging-left {
+      border-color: var(--blue-left);
+      background-color: var(--blue-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .tree-group.merging-right {
+      border-color: var(--amber-primary);
+      background-color: var(--amber-soft);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+    }
+
+    .tree-group.group-sorted {
+      border-color: var(--emerald);
+      background-color: var(--teal-soft);
+    }
+
+    .group-status-chip {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background-color: var(--emerald);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       STUDENT AVATAR CARD (COMPACT & ARENA SIZES)
+       ========================================================= */
+    .student-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 68px;
+      padding: 5px 3px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background-color: rgba(255, 255, 255, 0.8);
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .student-unit.compact {
+      width: 58px;
+      padding: 3px 2px;
+    }
+
+    .student-unit.pointer-i {
+      border-color: var(--blue-left);
+      background-color: #DBEAFE;
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .student-unit.pointer-j {
+      border-color: var(--amber-primary);
+      background-color: #FDE68A;
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(217, 119, 6, 0.22);
+    }
+
+    .student-unit.ghost-used {
+      opacity: 0.26;
+      filter: grayscale(100%);
+    }
+
+    .student-unit.newly-merged {
+      border-color: var(--emerald);
+      background-color: #D1FAE5;
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25);
+    }
+
+    .pointer-tag {
+      position: absolute;
+      top: -18px;
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #FFFFFF;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pointer-tag.tag-i { background-color: var(--blue-left); }
+    .pointer-tag.tag-j { background-color: var(--amber-dark); }
+
+    .height-pill {
+      background-color: var(--teal-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+
+    .student-unit.compact .height-pill {
+      font-size: 0.74rem;
+      padding: 1px 5px;
+    }
+
+    .student-unit.pointer-i .height-pill { background-color: var(--blue-left); }
+    .student-unit.pointer-j .height-pill { background-color: var(--amber-dark); }
+    .student-unit.newly-merged .height-pill { background-color: var(--emerald-dark); }
+
+    .st-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 1px;
+    }
+
+    .student-unit.compact .st-name {
+      font-size: 0.68rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border-color);
+      background-color: #FFFFFF;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .control-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-group, .status-controls {
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       TOP HEADER
+       ========================================================= -->
+  <header>
+    <div class="header-inner">
+      <div class="title-area">
+        <span class="badge-kelas">SMK Kelas X • PPLG &amp; TJKT</span>
+        <div>
+          <h1>Simulasi Visual Merge Sort (Divide &amp; Conquer) — Analogi 8 Siswa</h1>
+          <p>Visualisasi Bertingkat: Pembelahan Barisan (Divide) &amp; Penggabungan Terurut (Conquer / Merge)</p>
+        </div>
+      </div>
+
+      <div class="quiz-toggle-wrap">
+        <button id="btn-toggle-quiz" class="quiz-toggle-btn" title="Aktifkan mode tanya-jawab interaktif di kelas">
+          🎯 Mode Kuis Interaktif: OFF
+        </button>
+        <span class="quiz-score-pill" id="quiz-score-display" style="display:none;">
+          Skor Kelas: <strong id="quiz-score-val">0</strong>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         CONTROL BAR
+         ========================================================= -->
+    <div class="control-bar">
+      <div class="btn-group">
+        <button class="btn btn-outline" id="btn-shuffle">🎲 Acak Barisan Baru</button>
+        <button class="btn btn-outline" id="btn-prev" disabled>⏮️ Langkah Sebelumnya</button>
+        <button class="btn btn-teal" id="btn-next">⏭️ Langkah Berikutnya</button>
+        <button class="btn btn-amber" id="btn-play">▶️ Putar Otomatis</button>
+      </div>
+
+      <div class="status-controls">
+        <div class="speed-box">
+          <label for="speed-select">Kecepatan:</label>
+          <select id="speed-select">
+            <option value="1800">Lambat (Diskusi)</option>
+            <option value="1100" selected>Normal</option>
+            <option value="600">Cepat</option>
+          </select>
+        </div>
+        <div class="step-badge" id="step-indicator">Langkah 1 dari 1</div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         LIVE NARRATOR & TEACHER GUIDE BANNER
+         ========================================================= -->
+    <div class="narrator-card" id="narrator-card">
+      <div class="narrator-main">
+        <div class="narrator-icon" id="narrator-icon">🧍</div>
+        <div>
+          <span class="narrator-phase-tag" id="narrator-phase">PERSIAPAN BARISAN</span>
+          <p class="narrator-text" id="narrator-text">
+            Memuat simulasi 8 siswa...
+          </p>
+        </div>
+      </div>
+
+      <div class="code-concept-box" id="code-concept-box">
+        <strong>💡 Koneksi Konsep Pemrograman:</strong>
+        <span id="code-concept-text">Array awal <span class="code-pill">arr[0..7]</span> berisi 8 data tinggi badan siswa (cm).</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MODE TANTANGAN KELAS / TEBAK SISWA
+         ========================================================= -->
+    <div class="quiz-challenge-box" id="quiz-challenge-box">
+      <div class="quiz-challenge-header">
+        <div class="quiz-challenge-title">
+          🙋‍♂️ Tantangan Kelas: Siapa yang masuk ke Barisan Penampung Baru duluan?
+        </div>
+        <span style="font-size:0.84rem; color:#CBD5E1;">Bandingkan nilai siswa paling depan di kiri (<code style="color:#93C5FD;">i</code>) vs kanan (<code style="color:#FDE68A;">j</code>)</span>
+      </div>
+      <div class="quiz-buttons-row">
+        <button class="quiz-choice-btn left-opt" id="quiz-btn-left">👈 Siswa Kiri</button>
+        <button class="quiz-choice-btn right-opt" id="quiz-btn-right">👉 Siswa Kanan</button>
+      </div>
+      <div class="quiz-feedback-msg" id="quiz-feedback-msg"></div>
+    </div>
+
+    <!-- =========================================================
+         VISUAL GRID: ARENA PENGGABUNGAN + POHON 4 LEVEL
+         ========================================================= -->
+    <div class="visual-grid">
+      <!-- ARENA PENGGABUNGAN (MERGE ARENA) -->
+      <section class="merge-arena-card" id="merge-arena-card">
+        <div class="arena-header">
+          <div class="arena-title" id="arena-title">
+            ⚔️ Arena Penggabungan (Merge Arena)
+          </div>
+          <span class="arena-subtitle" id="arena-subtitle">
+            Bandingkan siswa paling depan (kiri) dari masing-masing kelompok!
+          </span>
+        </div>
+
+        <div class="arena-battlefield">
+          <!-- Sub-Array Kiri -->
+          <div class="arena-subarray left-side" id="arena-left-group">
+            <span class="subarray-label" id="arena-left-label">Kelompok Kiri</span>
+          </div>
+
+          <!-- Gelembung Perbandingan di Tengah -->
+          <div class="vs-bubble">
+            <div class="vs-title">Perbandingan Wasit</div>
+            <div class="vs-detail" id="arena-vs-detail">Membandingkan terdepan...</div>
+          </div>
+
+          <!-- Sub-Array Kanan -->
+          <div class="arena-subarray right-side" id="arena-right-group">
+            <span class="subarray-label" id="arena-right-label">Kelompok Kanan</span>
+          </div>
+        </div>
+
+        <!-- Barisan Penampung Baru (Auxiliary Array) -->
+        <div class="aux-buffer-box">
+          <div class="aux-buffer-title" id="aux-buffer-title">
+            📥 Barisan Penampung Baru (Auxiliary Array — Ruang Ekstra Hasil Merge)
+          </div>
+          <div class="aux-slots-row" id="aux-slots-row"></div>
+        </div>
+      </section>
+
+      <!-- POHON HIERARKI 4 LEVEL (LANTAI KELAS) -->
+      <section class="tree-card">
+        <div class="tree-header">
+          <h2>🏫 Peta Lantai Kelas: Hierarki Divide &amp; Conquer (Level 0 – Level 3)</h2>
+          <div class="legend-row">
+            <div class="legend-item"><span class="dot" style="background:#2563EB;"></span> Kelompok Kiri / Pembelahan</div>
+            <div class="legend-item"><span class="dot" style="background:#D97706;"></span> Kelompok Kanan</div>
+            <div class="legend-item"><span class="dot" style="background:#059669;"></span> Sudah Terurut (Sorted)</div>
+          </div>
+        </div>
+
+        <div class="tree-levels-wrapper" id="tree-levels-wrapper">
+          <!-- Level 0..3 dirender dinamis oleh JavaScript -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Media Pembelajaran Interaktif Informatika SMK Kelas X — Algoritma Merge Sort (Divide &amp; Conquer)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. DATA PROFIL 8 SISWA KELAS X
+    // =========================================================================
+    const STUDENTS_META = [
+      { name: "Andi",  shirt: "#0E7490", hair: "#1E293B", skin: "#FDBA74" },
+      { name: "Budi",  shirt: "#0369A1", hair: "#334155", skin: "#FCD34D" },
+      { name: "Citra", shirt: "#B45309", hair: "#451A03", skin: "#FED7AA" },
+      { name: "Dedi",  shirt: "#047857", hair: "#1E293B", skin: "#FDBA74" },
+      { name: "Eka",   shirt: "#4338CA", hair: "#0F172A", skin: "#F59E0B" },
+      { name: "Fajar", shirt: "#BE185D", hair: "#3F2E3E", skin: "#FED7AA" },
+      { name: "Gita",  shirt: "#0F766E", hair: "#1E293B", skin: "#FDBA74" },
+      { name: "Hadi",  shirt: "#C2410C", hair: "#27272A", skin: "#FDE68A" }
+    ];
+
+    let baseStudents = []; // Array 8 objek siswa: { id, idx, name, height }
+    let timeline = [];     // Array snapshot seluruh langkah Divide -> Merge
+    let currentStep = 0;
+    let playTimer = null;
+
+    // State Mode Kuis Interaktif
+    let quizMode = false;
+    let quizScore = 0;
+    let quizAnsweredSteps = new Set();
+
+    // =========================================================================
+    // 2. GENERATOR TINGGI BADAN ACAK & AVATAR SVG PROPORSIONAL
+    // =========================================================================
+    function generateStudentData() {
+      // Tinggi badan realistis siswa kelas X antara 152 cm - 178 cm (unik)
+      const heightsPool = [];
+      for (let h = 152; h <= 178; h++) heightsPool.push(h);
+
+      // Fisher-Yates shuffle
+      for (let i = heightsPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [heightsPool[i], heightsPool[j]] = [heightsPool[j], heightsPool[i]];
+      }
+
+      const chosen = heightsPool.slice(0, 8);
+      return STUDENTS_META.map((meta, idx) => ({
+        id: `st-${idx}`,
+        idx,
+        name: meta.name,
+        height: chosen[idx]
+      }));
+    }
+
+    function renderAvatarSVG(studentIdx, heightCm, compact = false) {
+      const m = STUDENTS_META[studentIdx];
+      // Tinggi torso proporsional terhadap tinggi badan (152..178 cm)
+      const ratio = Math.max(0, Math.min(1, (heightCm - 150) / 30));
+      const bodyH = compact ? Math.round(22 + ratio * 22) : Math.round(32 + ratio * 30);
+      const svgW = compact ? 34 : 44;
+      const svgH = bodyH + (compact ? 24 : 32);
+
+      return `
+        <svg width="${svgW}" height="${svgH}" viewBox="0 0 44 ${bodyH + 32}" aria-hidden="true">
+          <!-- Kaki -->
+          <rect x="14" y="${22 + bodyH - 8}" width="6" height="14" rx="3" fill="#334155" />
+          <rect x="24" y="${22 + bodyH - 8}" width="6" height="14" rx="3" fill="#334155" />
+          <!-- Seragam -->
+          <rect x="9" y="20" width="26" height="${bodyH - 4}" rx="7" fill="${m.shirt}" />
+          <!-- Kerah -->
+          <polygon points="17,20 22,26 27,20" fill="#FFFFFF" />
+          <!-- Kepala -->
+          <circle cx="22" cy="11" r="9" fill="${m.skin}" />
+          <!-- Rambut -->
+          <path d="M13,10 C13,3 31,3 31,10 C29,7 15,7 13,10 Z" fill="${m.hair}" />
+          <!-- Mata -->
+          <circle cx="19" cy="11" r="1.2" fill="#0F172A" />
+          <circle cx="25" cy="11" r="1.2" fill="#0F172A" />
+          <!-- Senyum -->
+          <path d="M19.5,14.5 Q22,16.5 24.5,14.5" stroke="#0F172A" stroke-width="1.2" fill="none" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. PEMBANGUN TIMELINE LENGKAP MERGE SORT (DIVIDE + MERGE)
+    // =========================================================================
+    function cloneLevels(levels) {
+      return levels.map(lvl =>
+        lvl.map(grp => ({
+          ...grp,
+          items: [...grp.items]
+        }))
+      );
+    }
+
+    function buildMergeSortTimeline(students) {
+      const steps = [];
+
+      // Struktur 4 Level Pohon Kelas:
+      // Level 0: 1 kelompok (8 siswa)
+      // Level 1: 2 kelompok (4, 4)
+      // Level 2: 4 kelompok (2, 2, 2, 2)
+      // Level 3: 8 kelompok (1, 1, 1, 1, 1, 1, 1, 1)
+      let levels = [
+        [{ items: [...students], state: 'normal', sorted: false }],
+        [],
+        [],
+        []
+      ];
+
+      // STEP 0: Barisan Awal
+      steps.push({
+        phaseType: 'DIVIDE',
+        phaseLabel: 'AWAL • BARISAN UTUH (LEVEL 0)',
+        narratorIcon: '🧍',
+        narratorHTML: '8 siswa berdiri dalam satu barisan acak berdasarkan tinggi badan (cm). Mari kita mulai fase <strong>DIVIDE (Membelah Barisan)</strong> dari atas ke bawah!',
+        codeConcept: 'Array awal <span class="code-pill">arr[0..7]</span> dengan panjang <span class="code-pill">n = 8</span>.',
+        activeLevel: 0,
+        levels: cloneLevels(levels),
+        arena: null,
+        quizQuestion: null
+      });
+
+      // STEP 1: DIVIDE Level 0 -> Level 1 (Belah 2: 4 & 4)
+      levels[1] = [
+        { items: students.slice(0, 4), state: 'split-highlight', sorted: false },
+        { items: students.slice(4, 8), state: 'split-highlight', sorted: false }
+      ];
+      steps.push({
+        phaseType: 'DIVIDE',
+        phaseLabel: 'FASE DIVIDE (1/3) • BELAH JADI 2 KELOMPOK',
+        narratorIcon: '✂️',
+        narratorHTML: 'Barisan 8 siswa dibelah tepat di tengah (<span class="code-pill">mid = 4</span>) menjadi <strong>Kelompok Kiri (4 siswa)</strong> dan <strong>Kelompok Kanan (4 siswa)</strong>.',
+        codeConcept: 'Hitung titik tengah <span class="code-pill">mid = (left + right) / 2</span> lalu bagi dua.',
+        activeLevel: 1,
+        levels: cloneLevels(levels),
+        arena: null,
+        quizQuestion: null
+      });
+
+      // STEP 2: DIVIDE Level 1 -> Level 2 (Belah 4: 2, 2, 2, 2)
+      levels[1].forEach(g => (g.state = 'normal'));
+      levels[2] = [
+        { items: students.slice(0, 2), state: 'split-highlight', sorted: false },
+        { items: students.slice(2, 4), state: 'split-highlight', sorted: false },
+        { items: students.slice(4, 6), state: 'split-highlight', sorted: false },
+        { items: students.slice(6, 8), state: 'split-highlight', sorted: false }
+      ];
+      steps.push({
+        phaseType: 'DIVIDE',
+        phaseLabel: 'FASE DIVIDE (2/3) • BELAH JADI 4 PASANG',
+        narratorIcon: '✂️',
+        narratorHTML: 'Setiap kelompok berisi 4 siswa dibelah dua lagi sehingga terbentuk <strong>4 pasangan kecil (masing-masing 2 siswa)</strong>.',
+        codeConcept: 'Pemanggilan rekursif <span class="code-pill">mergeSort(left, mid)</span> dan <span class="code-pill">mergeSort(mid+1, right)</span>.',
+        activeLevel: 2,
+        levels: cloneLevels(levels),
+        arena: null,
+        quizQuestion: null
+      });
+
+      // STEP 3: DIVIDE Level 2 -> Level 3 (Belah 8: Base Case 1 Elemen)
+      levels[2].forEach(g => (g.state = 'normal'));
+      levels[3] = students.map(st => ({
+        items: [st],
+        state: 'base-sorted',
+        sorted: true
+      }));
+      steps.push({
+        phaseType: 'DIVIDE',
+        phaseLabel: 'FASE DIVIDE (3/3) • BASE CASE (1 ELEMEN = SUDAH URUT)',
+        narratorIcon: '✅',
+        narratorHTML: 'Setiap pasangan memisah diri sehingga <strong>8 siswa berdiri sendiri-sendiri</strong>. Dalam algoritma, 1 elemen tunggal otomatis dianggap <strong>Sudah Terurut (Base Case)</strong>!',
+        codeConcept: 'Kondisi berhenti rekursi: <span class="code-pill">if (left &gt;= right) return;</span>',
+        activeLevel: 3,
+        levels: cloneLevels(levels),
+        arena: null,
+        quizQuestion: null
+      });
+
+      // Helper untuk mensimulasikan penggabungan dari childLevel ke parentLevel
+      function recordMergeLevel(childLevelIdx, parentLevelIdx, stageTitle) {
+        const childGroups = levels[childLevelIdx];
+        const numPairs = childGroups.length / 2;
+
+        for (let p = 0; p < numPairs; p++) {
+          const leftGroupIdx = p * 2;
+          const rightGroupIdx = p * 2 + 1;
+
+          const leftArr = [...childGroups[leftGroupIdx].items];
+          const rightArr = [...childGroups[rightGroupIdx].items];
+          const capacity = leftArr.length + rightArr.length;
+          const mergedArr = [];
+
+          let i = 0;
+          let j = 0;
+
+          // Tandai dua kelompok yang sedang bertanding di pohon lantai
+          levels[childLevelIdx].forEach((g, idx) => {
+            if (idx === leftGroupIdx) g.state = 'merging-left';
+            else if (idx === rightGroupIdx) g.state = 'merging-right';
+            else g.state = g.sorted ? 'group-sorted' : 'normal';
+          });
+
+          while (i < leftArr.length && j < rightArr.length) {
+            const leftSt = leftArr[i];
+            const rightSt = rightArr[j];
+            const leftWins = leftSt.height <= rightSt.height;
+
+            // Langkah A: Perbandingan Terdepan Kiri (i) vs Terdepan Kanan (j)
+            steps.push({
+              phaseType: 'MERGE',
+              phaseLabel: `${stageTitle} • BANDINGKAN TERDEPAN (i vs j)`,
+              narratorIcon: '⚖️',
+              narratorHTML: `Wasit membandingkan siswa paling depan Kelompok Kiri <strong>${leftSt.name} (${leftSt.height} cm)</strong> dengan paling depan Kelompok Kanan <strong>${rightSt.name} (${rightSt.height} cm)</strong>. Mengapa hanya yang terdepan? Karena kedua kelompok sudah terurut!`,
+              codeConcept: `Bandingkan <span class="code-pill">L[i] (${leftSt.height})</span> vs <span class="code-pill">R[j] (${rightSt.height})</span>.`,
+              activeLevel: childLevelIdx,
+              levels: cloneLevels(levels),
+              arena: {
+                title: `${stageTitle} (Pasangan Kelompok #${p + 1})`,
+                leftLabel: `Kelompok Kiri (${leftArr.length} siswa)`,
+                rightLabel: `Kelompok Kanan (${rightArr.length} siswa)`,
+                leftItems: leftArr,
+                rightItems: rightArr,
+                i,
+                j,
+                vsText: `${leftSt.height} cm vs ${rightSt.height} cm`,
+                bufferItems: [...mergedArr],
+                bufferCapacity: capacity,
+                highlightNewest: false
+              },
+              quizQuestion: {
+                leftStudent: leftSt,
+                rightStudent: rightSt,
+                winnerSide: leftWins ? 'left' : 'right'
+              }
+            });
+
+            // Langkah B: Pemenang melangkah masuk ke Barisan Penampung Baru
+            if (leftWins) {
+              mergedArr.push(leftSt);
+              i++;
+              steps.push({
+                phaseType: 'MERGE',
+                phaseLabel: `${stageTitle} • PINDAH KE BARISAN BARU`,
+                narratorIcon: '⬇️',
+                narratorHTML: `Karena <strong>${leftSt.height} cm ≤ ${rightSt.height} cm</strong>, <strong>${leftSt.name} (${leftSt.height} cm)</strong> melangkah masuk ke <strong>Barisan Penampung Baru</strong>! Posisi lamanya dikosongkan (abu-abu).`,
+                codeConcept: `<span class="code-pill">temp[k++] = L[i++];</span> — Pointer <span class="code-pill">i</span> geser ke siswa berikutnya.`,
+                activeLevel: childLevelIdx,
+                levels: cloneLevels(levels),
+                arena: {
+                  title: `${stageTitle} (Pasangan Kelompok #${p + 1})`,
+                  leftLabel: `Kelompok Kiri (${leftArr.length} siswa)`,
+                  rightLabel: `Kelompok Kanan (${rightArr.length} siswa)`,
+                  leftItems: leftArr,
+                  rightItems: rightArr,
+                  i,
+                  j,
+                  vsText: `${leftSt.name} (${leftSt.height} cm) lebih pendek → Masuk duluan!`,
+                  bufferItems: [...mergedArr],
+                  bufferCapacity: capacity,
+                  highlightNewest: true
+                },
+                quizQuestion: null
+              });
+            } else {
+              mergedArr.push(rightSt);
+              j++;
+              steps.push({
+                phaseType: 'MERGE',
+                phaseLabel: `${stageTitle} • PINDAH KE BARISAN BARU`,
+                narratorIcon: '⬇️',
+                narratorHTML: `Karena <strong>${rightSt.height} cm &lt; ${leftSt.height} cm</strong>, <strong>${rightSt.name} (${rightSt.height} cm)</strong> melangkah masuk ke <strong>Barisan Penampung Baru</strong>! Posisi lamanya dikosongkan (abu-abu).`,
+                codeConcept: `<span class="code-pill">temp[k++] = R[j++];</span> — Pointer <span class="code-pill">j</span> geser ke siswa berikutnya.`,
+                activeLevel: childLevelIdx,
+                levels: cloneLevels(levels),
+                arena: {
+                  title: `${stageTitle} (Pasangan Kelompok #${p + 1})`,
+                  leftLabel: `Kelompok Kiri (${leftArr.length} siswa)`,
+                  rightLabel: `Kelompok Kanan (${rightArr.length} siswa)`,
+                  leftItems: leftArr,
+                  rightItems: rightArr,
+                  i,
+                  j,
+                  vsText: `${rightSt.name} (${rightSt.height} cm) lebih pendek → Masuk duluan!`,
+                  bufferItems: [...mergedArr],
+                  bufferCapacity: capacity,
+                  highlightNewest: true
+                },
+                quizQuestion: null
+              });
+            }
+          }
+
+          // Sisa elemen di Kelompok Kiri jika Kelompok Kanan sudah habis
+          while (i < leftArr.length) {
+            const rem = leftArr[i];
+            mergedArr.push(rem);
+            i++;
+            steps.push({
+              phaseType: 'MERGE',
+              phaseLabel: `${stageTitle} • SALIN SISA KELOMPOK KIRI`,
+              narratorIcon: '➡️',
+              narratorHTML: `Kelompok Kanan sudah habis! Sisa siswa di Kelompok Kiri yaitu <strong>${rem.name} (${rem.height} cm)</strong> langsung masuk ke Barisan Penampung Baru tanpa perlu dibandingkan lagi.`,
+              codeConcept: `<span class="code-pill">while (i &lt; n1) temp[k++] = L[i++];</span>`,
+              activeLevel: childLevelIdx,
+              levels: cloneLevels(levels),
+              arena: {
+                title: `${stageTitle} (Pasangan Kelompok #${p + 1})`,
+                leftLabel: `Kelompok Kiri (${leftArr.length} siswa)`,
+                rightLabel: `Kelompok Kanan (Habis)`,
+                leftItems: leftArr,
+                rightItems: rightArr,
+                i,
+                j,
+                vsText: `Kanan habis → Sisa kiri (${rem.name}: ${rem.height} cm) langsung masuk!`,
+                bufferItems: [...mergedArr],
+                bufferCapacity: capacity,
+                highlightNewest: true
+              },
+              quizQuestion: null
+            });
+          }
+
+          // Sisa elemen di Kelompok Kanan jika Kelompok Kiri sudah habis
+          while (j < rightArr.length) {
+            const rem = rightArr[j];
+            mergedArr.push(rem);
+            j++;
+            steps.push({
+              phaseType: 'MERGE',
+              phaseLabel: `${stageTitle} • SALIN SISA KELOMPOK KANAN`,
+              narratorIcon: '➡️',
+              narratorHTML: `Kelompok Kiri sudah habis! Sisa siswa di Kelompok Kanan yaitu <strong>${rem.name} (${rem.height} cm)</strong> langsung masuk ke Barisan Penampung Baru tanpa perlu dibandingkan lagi.`,
+              codeConcept: `<span class="code-pill">while (j &lt; n2) temp[k++] = R[j++];</span>`,
+              activeLevel: childLevelIdx,
+              levels: cloneLevels(levels),
+              arena: {
+                title: `${stageTitle} (Pasangan Kelompok #${p + 1})`,
+                leftLabel: `Kelompok Kiri (Habis)`,
+                rightLabel: `Kelompok Kanan (${rightArr.length} siswa)`,
+                leftItems: leftArr,
+                rightItems: rightArr,
+                i,
+                j,
+                vsText: `Kiri habis → Sisa kanan (${rem.name}: ${rem.height} cm) langsung masuk!`,
+                bufferItems: [...mergedArr],
+                bufferCapacity: capacity,
+                highlightNewest: true
+              },
+              quizQuestion: null
+            });
+          }
+
+          // Perbarui kelompok di parentLevelIdx menjadi terurut (hijau)
+          levels[childLevelIdx][leftGroupIdx].state = 'group-sorted';
+          levels[childLevelIdx][rightGroupIdx].state = 'group-sorted';
+          levels[parentLevelIdx][p] = {
+            items: [...mergedArr],
+            state: 'group-sorted',
+            sorted: true
+          };
+
+          steps.push({
+            phaseType: 'MERGE',
+            phaseLabel: `${stageTitle} • KELOMPOK TERBENTUK & TERURUT`,
+            narratorIcon: '✨',
+            narratorHTML: `Hasil dari Barisan Penampung Baru kini naik membentuk kelompok terurut berisi <strong>${mergedArr.length} siswa</strong>: [${mergedArr.map(s => s.height + ' cm').join(', ')}].`,
+            codeConcept: `Salin kembali <span class="code-pill">temp[]</span> ke array utama pada Level ${parentLevelIdx}.`,
+            activeLevel: parentLevelIdx,
+            levels: cloneLevels(levels),
+            arena: {
+              title: `${stageTitle} — Selesai Digabung!`,
+              leftLabel: `Kelompok Kiri (Selesai)`,
+              rightLabel: `Kelompok Kanan (Selesai)`,
+              leftItems: leftArr,
+              rightItems: rightArr,
+              i,
+              j,
+              vsText: `Terbentuk kelompok terurut (${mergedArr.length} siswa)!`,
+              bufferItems: [...mergedArr],
+              bufferCapacity: capacity,
+              highlightNewest: false
+            },
+            quizQuestion: null
+          });
+        }
+      }
+
+      // Jalankan 3 tingkat penggabungan dari bawah ke atas (Level 3 -> 2 -> 1 -> 0)
+      recordMergeLevel(3, 2, 'FASE MERGE (1/3) • GABUNG JADI PASANGAN');
+      recordMergeLevel(2, 1, 'FASE MERGE (2/3) • GABUNG JADI KELOMPOK 4');
+      recordMergeLevel(1, 0, 'FASE MERGE FINAL (3/3) • GABUNG JADI 8 SISWA');
+
+      // LANGKAH FINAL
+      steps.push({
+        phaseType: 'DONE',
+        phaseLabel: 'SELESAI • SELURUH BARISAN TERURUT (ASCENDING)',
+        narratorIcon: '🎉',
+        narratorHTML: 'Luar biasa! Seluruh 8 siswa kini berbaris rapi di <strong>Level 0</strong> dari yang paling pendek hingga paling tinggi secara <strong>Ascending</strong> menggunakan strategi <strong>Divide &amp; Conquer</strong>!',
+        codeConcept: 'Kompleksitas waktu Merge Sort selalu konsisten <span class="code-pill">O(n log n)</span>.',
+        activeLevel: 0,
+        levels: cloneLevels(levels),
+        arena: null,
+        quizQuestion: null
+      });
+
+      return steps;
+    }
+
+    // =========================================================================
+    // 4. RENDER UI & SINKRONISASI LANGKAH
+    // =========================================================================
+    const LEVEL_INFO = [
+      { title: "Level 0 • Barisan Utuh (8 Siswa)", desc: "Posisi awal acak & hasil akhir terurut" },
+      { title: "Level 1 • Belah 2 (4 & 4 Siswa)", desc: "Pembelahan pertama: Kelompok Kiri & Kanan" },
+      { title: "Level 2 • Belah 4 (4 Pasang)", desc: "Pembelahan kedua: 4 pasangan masing-masing 2 siswa" },
+      { title: "Level 3 • Base Case (8 Individu)", desc: "1 elemen tunggal otomatis dianggap sudah terurut" }
+    ];
+
+    function renderStep() {
+      const step = timeline[currentStep];
+
+      // 1. Update Step Indicator & Tombol Navigasi
+      document.getElementById('step-indicator').textContent = `Langkah ${currentStep + 1} dari ${timeline.length}`;
+      document.getElementById('btn-prev').disabled = currentStep === 0;
+      document.getElementById('btn-next').disabled = currentStep === timeline.length - 1;
+
+      // 2. Update Banner Narator & Konsep Kode
+      const narratorCard = document.getElementById('narrator-card');
+      narratorCard.className = 'narrator-card';
+      if (step.phaseType === 'MERGE') narratorCard.classList.add('phase-merge');
+      if (step.phaseType === 'DONE') narratorCard.classList.add('phase-done');
+
+      document.getElementById('narrator-icon').textContent = step.narratorIcon;
+      document.getElementById('narrator-phase').textContent = step.phaseLabel;
+      document.getElementById('narrator-text').innerHTML = step.narratorHTML;
+      document.getElementById('code-concept-text').innerHTML = step.codeConcept;
+
+      // 3. Cek Mode Kuis Interaktif
+      const quizBox = document.getElementById('quiz-challenge-box');
+      const feedbackMsg = document.getElementById('quiz-feedback-msg');
+      if (quizMode && step.quizQuestion) {
+        stopAutoPlay();
+        quizBox.classList.add('visible');
+        const q = step.quizQuestion;
+        document.getElementById('quiz-btn-left').innerHTML = `👈 Siswa Kiri: <strong>${q.leftStudent.name} (${q.leftStudent.height} cm)</strong>`;
+        document.getElementById('quiz-btn-right').innerHTML = `👉 Siswa Kanan: <strong>${q.rightStudent.name} (${q.rightStudent.height} cm)</strong>`;
+
+        if (!quizAnsweredSteps.has(currentStep)) {
+          feedbackMsg.style.display = 'none';
+          document.getElementById('btn-next').disabled = true; // Kunci tombol lanjut sampai kelas menjawab
+        } else {
+          document.getElementById('btn-next').disabled = false;
+        }
+      } else {
+        quizBox.classList.remove('visible');
+      }
+
+      // 4. Render Arena Penggabungan (Merge Arena) jika aktif
+      const arenaCard = document.getElementById('merge-arena-card');
+      if (step.arena) {
+        arenaCard.classList.add('active');
+        const ar = step.arena;
+        document.getElementById('arena-title').textContent = `⚔️ ${ar.title}`;
+        document.getElementById('arena-left-label').textContent = ar.leftLabel;
+        document.getElementById('arena-right-label').textContent = ar.rightLabel;
+        document.getElementById('arena-vs-detail').textContent = ar.vsText;
+
+        // Render Kelompok Kiri di Arena
+        const leftBox = document.getElementById('arena-left-group');
+        leftBox.querySelectorAll('.student-unit').forEach(el => el.remove());
+        ar.leftItems.forEach((st, idx) => {
+          const unit = createStudentCardElement(st, {
+            compact: false,
+            isGhost: idx < ar.i,
+            pointerType: idx === ar.i ? 'i' : null
+          });
+          leftBox.appendChild(unit);
+        });
+
+        // Render Kelompok Kanan di Arena
+        const rightBox = document.getElementById('arena-right-group');
+        rightBox.querySelectorAll('.student-unit').forEach(el => el.remove());
+        ar.rightItems.forEach((st, idx) => {
+          const unit = createStudentCardElement(st, {
+            compact: false,
+            isGhost: idx < ar.j,
+            pointerType: idx === ar.j ? 'j' : null
+          });
+          rightBox.appendChild(unit);
+        });
+
+        // Render Barisan Penampung Baru (Auxiliary Slots)
+        const auxRow = document.getElementById('aux-slots-row');
+        auxRow.innerHTML = '';
+        for (let slotIdx = 0; slotIdx < ar.bufferCapacity; slotIdx++) {
+          if (slotIdx < ar.bufferItems.length) {
+            const st = ar.bufferItems[slotIdx];
+            const isNewest = ar.highlightNewest && slotIdx === ar.bufferItems.length - 1;
+            const unit = createStudentCardElement(st, {
+              compact: false,
+              isNewlyMerged: isNewest
+            });
+            auxRow.appendChild(unit);
+          } else {
+            const empty = document.createElement('div');
+            empty.className = 'aux-empty-slot';
+            empty.innerHTML = `<span>Slot #${slotIdx + 1}</span><span style="font-size:0.68rem; opacity:0.8;">Kosong</span>`;
+            auxRow.appendChild(empty);
+          }
+        }
+      } else {
+        arenaCard.classList.remove('active');
+      }
+
+      // 5. Render Pohon Hierarki 4 Level (Level 0 - 3)
+      const treeWrapper = document.getElementById('tree-levels-wrapper');
+      treeWrapper.innerHTML = '';
+
+      step.levels.forEach((levelGroups, lvlIdx) => {
+        const floorDiv = document.createElement('div');
+        floorDiv.className = 'floor-level';
+        if (lvlIdx === step.activeLevel) floorDiv.classList.add('active-level');
+
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'floor-level-meta';
+        metaDiv.innerHTML = `
+          <div class="level-title">
+            <span class="level-badge">Lantai ${lvlIdx}</span>
+            <span>${LEVEL_INFO[lvlIdx].title}</span>
+          </div>
+          <span class="level-desc">${LEVEL_INFO[lvlIdx].desc}</span>
+        `;
+        floorDiv.appendChild(metaDiv);
+
+        const groupsContainer = document.createElement('div');
+        groupsContainer.className = 'level-groups-container';
+
+        if (levelGroups.length === 0) {
+          const placeholder = document.createElement('div');
+          placeholder.style.cssText = 'color:#94A3B8; font-size:0.82rem; font-style:italic; padding:0.75rem 0;';
+          placeholder.textContent = 'Belum terisi — menunggu proses pembelahan dari level di atasnya...';
+          groupsContainer.appendChild(placeholder);
+        } else {
+          levelGroups.forEach(grp => {
+            const grpBox = document.createElement('div');
+            grpBox.className = 'tree-group';
+            if (grp.state && grp.state !== 'normal') {
+              grpBox.classList.add(grp.state);
+            }
+
+            if (grp.sorted) {
+              const chip = document.createElement('span');
+              chip.className = 'group-status-chip';
+              chip.textContent = grp.items.length === 1 ? '1 Elemen = Urut' : 'Terurut ✓';
+              grpBox.appendChild(chip);
+            }
+
+            grp.items.forEach(st => {
+              const unit = createStudentCardElement(st, { compact: true });
+              grpBox.appendChild(unit);
+            });
+
+            groupsContainer.appendChild(grpBox);
+          });
+        }
+
+        floorDiv.appendChild(groupsContainer);
+        treeWrapper.appendChild(floorDiv);
+      });
+
+      if (currentStep === timeline.length - 1) {
+        stopAutoPlay();
+      }
+    }
+
+    function createStudentCardElement(student, opts = {}) {
+      const div = document.createElement('div');
+      div.className = 'student-unit';
+      if (opts.compact) div.classList.add('compact');
+      if (opts.isGhost) div.classList.add('ghost-used');
+      if (opts.isNewlyMerged) div.classList.add('newly-merged');
+
+      if (opts.pointerType === 'i') {
+        div.classList.add('pointer-i');
+        const tag = document.createElement('span');
+        tag.className = 'pointer-tag tag-i';
+        tag.textContent = 'TERDEPAN KIRI (i)';
+        div.appendChild(tag);
+      } else if (opts.pointerType === 'j') {
+        div.classList.add('pointer-j');
+        const tag = document.createElement('span');
+        tag.className = 'pointer-tag tag-j';
+        tag.textContent = 'TERDEPAN KANAN (j)';
+        div.appendChild(tag);
+      }
+
+      div.innerHTML += `
+        ${renderAvatarSVG(student.idx, student.height, opts.compact)}
+        <div class="height-pill">${student.height} cm</div>
+        <div class="st-name">${student.name}</div>
+      `;
+      return div;
+    }
+
+    // =========================================================================
+    // 5. KONTROL NAVIGASI, AUTO-PLAY & MODE KUIS KELAS
+    // =========================================================================
+    function startSimulation() {
+      stopAutoPlay();
+      baseStudents = generateStudentData();
+      timeline = buildMergeSortTimeline(baseStudents);
+      currentStep = 0;
+      quizScore = 0;
+      quizAnsweredSteps.clear();
+      document.getElementById('quiz-score-val').textContent = '0';
+      renderStep();
+    }
+
+    function nextStep() {
+      if (currentStep < timeline.length - 1) {
+        currentStep++;
+        renderStep();
+      }
+    }
+
+    function prevStep() {
+      stopAutoPlay();
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+      }
+    }
+
+    function toggleAutoPlay() {
+      if (playTimer) {
+        stopAutoPlay();
+      } else {
+        if (currentStep >= timeline.length - 1) {
+          currentStep = 0;
+          renderStep();
+        }
+        document.getElementById('btn-play').innerHTML = '⏸️ Jeda';
+        const delay = parseInt(document.getElementById('speed-select').value, 10);
+        playTimer = setInterval(() => {
+          if (currentStep >= timeline.length - 1) {
+            stopAutoPlay();
+          } else {
+            nextStep();
+          }
+        }, delay);
+      }
+    }
+
+    function stopAutoPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      document.getElementById('btn-play').innerHTML = '▶️ Putar Otomatis';
+    }
+
+    // Event Listeners Kontrol Utama
+    document.getElementById('btn-shuffle').addEventListener('click', startSimulation);
+    document.getElementById('btn-next').addEventListener('click', () => {
+      stopAutoPlay();
+      nextStep();
+    });
+    document.getElementById('btn-prev').addEventListener('click', prevStep);
+    document.getElementById('btn-play').addEventListener('click', toggleAutoPlay);
+    document.getElementById('speed-select').addEventListener('change', () => {
+      if (playTimer) {
+        stopAutoPlay();
+        toggleAutoPlay();
+      }
+    });
+
+    // Event Listener Mode Kuis Interaktif
+    document.getElementById('btn-toggle-quiz').addEventListener('click', (e) => {
+      quizMode = !quizMode;
+      const btn = e.currentTarget;
+      const scorePill = document.getElementById('quiz-score-display');
+      if (quizMode) {
+        btn.classList.add('active');
+        btn.textContent = '🎯 Mode Kuis Interaktif: ON';
+        scorePill.style.display = 'inline-block';
+      } else {
+        btn.classList.remove('active');
+        btn.textContent = '🎯 Mode Kuis Interaktif: OFF';
+        scorePill.style.display = 'none';
+        document.getElementById('btn-next').disabled = currentStep === timeline.length - 1;
+      }
+      renderStep();
+    });
+
+    function handleQuizAnswer(chosenSide) {
+      const step = timeline[currentStep];
+      if (!step || !step.quizQuestion) return;
+
+      const q = step.quizQuestion;
+      const feedback = document.getElementById('quiz-feedback-msg');
+      feedback.style.display = 'block';
+
+      if (chosenSide === q.winnerSide) {
+        if (!quizAnsweredSteps.has(currentStep)) {
+          quizScore += 10;
+          quizAnsweredSteps.add(currentStep);
+          document.getElementById('quiz-score-val').textContent = quizScore;
+        }
+        const winner = q.winnerSide === 'left' ? q.leftStudent : q.rightStudent;
+        feedback.style.backgroundColor = '#D1FAE5';
+        feedback.style.color = '#065F46';
+        feedback.textContent = `✅ Tepat sekali! ${winner.name} (${winner.height} cm) lebih pendek sehingga masuk ke Barisan Penampung Baru duluan!`;
+        document.getElementById('btn-next').disabled = false;
+      } else {
+        feedback.style.backgroundColor = '#FEE2E2';
+        feedback.style.color = '#991B1B';
+        feedback.textContent = `❌ Kurang tepat! Ingat aturan Ascending: bandingkan ${q.leftStudent.height} cm vs ${q.rightStudent.height} cm, pilih yang lebih pendek (nilai lebih kecil).`;
+      }
+    }
+
+    document.getElementById('quiz-btn-left').addEventListener('click', () => handleQuizAnswer('left'));
+    document.getElementById('quiz-btn-right').addEventListener('click', () => handleQuizAnswer('right'));
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', startSimulation);
+  </script>
+</body>
+</html>
